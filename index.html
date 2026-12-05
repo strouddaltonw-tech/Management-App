@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <title>TaskCommand</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div>
+            <h1>TaskCommand</h1>
+            <p>Management Workspace</p>
+        </div>
+        <button id="addTaskBtn">+ New Task</button>
+    </header>
+
+    <main>
+
+        <section class="date-header">
+            <h2 id="currentDate"></h2>
+            <p id="greeting"></p>
+        </section>
+
+        <nav class="view-navigation">
+            <button class="view-btn active" data-view="daily">Daily</button>
+            <button class="view-btn" data-view="weekly">Weekly</button>
+            <button class="view-btn" data-view="monthly">Monthly</button>
+        </nav>
+
+        <section class="calendar-navigation">
+            <button id="previousPeriod">&larr;</button>
+            <h3 id="periodLabel">Today</h3>
+            <button id="nextPeriod">&rarr;</button>
+            <button id="todayBtn">Today</button>
+        </section>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Overdue</span>
+                <h2 id="overdueTasks">0</h2>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <h3>Completion Progress</h3>
+            <progress id="taskProgress" value="0" max="100"></progress>
+            <span id="progressLabel">0%</span>
+        </section>
+
+        <section class="categories">
+            <h3>Categories</h3>
+
+            <div class="category-grid">
+                <button class="category-btn active" data-category="all">
+                    All Tasks
+                </button>
+
+                <button class="category-btn meetings" data-category="meetings">
+                    Meetings
+                </button>
+
+                <button class="category-btn customer" data-category="customer">
+                    Customer Tasks
+                </button>
+
+                <button class="category-btn internal" data-category="internal">
+                    Internal Company
+                </button>
+
+                <button class="category-btn employees" data-category="employees">
+                    Employee Management
+                </button>
+            </div>
+        </section>
+
+        <section class="task-controls">
+
+            <input type="search" id="searchTasks" placeholder="Search tasks...">
+
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+            </select>
+
+            <select id="priorityFilter">
+                <option value="all">All Priorities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+        </section>
+
+        <section class="task-section">
+            <h3 id="taskListTitle">Today's Tasks</h3>
+            <div id="taskList"></div>
+        </section>
+
+    </main>
+
+    <dialog id="taskModal">
+
+        <form id="taskForm">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Create Task</h2>
+                <button type="button" id="closeModal">Close</button>
+            </div>
+
+            <input type="hidden" id="taskId">
+
+            <label for="taskTitle">Task Name</label>
+            <input type="text" id="taskTitle" required placeholder="Enter task name">
+
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory" required>
+                <option value="meetings">Meetings</option>
+                <option value="customer">Customer Tasks</option>
+                <option value="internal">Internal Company Tasks</option>
+                <option value="employees">Employee Management</option>
+            </select>
+
+            <label for="taskDate">Due Date</label>
+            <input type="date" id="taskDate" required>
+
+            <label for="taskTime">Time</label>
+            <input type="time" id="taskTime">
+
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+            </select>
+
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus">
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <label for="taskAssignee">Assigned To</label>
+            <input type="text" id="taskAssignee" placeholder="Employee or team">
+
+            <label for="taskProject">Project</label>
+            <input type="text" id="taskProject" placeholder="Project name">
+
+            <label for="taskRepeat">Recurring Task</label>
+            <select id="taskRepeat">
+                <option value="none">Does Not Repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select>
+
+            <label for="taskNotes">Notes</label>
+            <textarea id="taskNotes" rows="5" placeholder="Additional details, action items or follow-ups"></textarea>
+
+            <button type="submit" class="save-btn">Save Task</button>
+
+        </form>
+
+    </dialog>
+
+    <footer class="bottom-navigation">
+        <button id="dashboardBtn">Dashboard</button>
+        <button id="calendarBtn">Calendar</button>
+        <button id="reportsBtn">Reports</button>
+        <button id="settingsBtn">Settings</button>
+    </footer>
+
+    <dialog id="settingsModal">
+        <h2>Settings</h2>
+
+        <button id="themeToggle">Toggle Light/Dark Mode</button>
+
+        <button id="exportData">Export Task Backup</button>
+
+        <label for="importData">Import Task Backup</label>
+        <input type="file" id="importData" accept=".json">
+
+        <button id="closeSettings">Close Settings</button>
+    </dialog>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
