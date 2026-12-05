@@ -1,0 +1,21 @@
+
+{
+    "id": "./",
+    "name": "TaskCommand - Management Workspace",
+    "short_name": "TaskCommand",
+    "description": "Daily, weekly and monthly project and employee management application.",
+    "version": "1.0.0",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#F4F7FA",
+    "theme_color": "#005A9C",
+    "lang": "en-US",
+    "categories": [
+        "productivity",
+        "business",
+        "utilities"
+    ],
+    "prefer_related_applications": false
+}
